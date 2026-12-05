@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ChannelHub – finishing login</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 4rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+</style>
+</head>
+<body>
+<h1>Finishing login…</h1>
+<p id="msg">Handing the login back to ChannelHub on this computer.</p>
+<script>
+  // Instagram only redirects to registered HTTPS pages, so it lands here. This page sends the
+  // one-time code straight to ChannelHub, which listens only on this computer (127.0.0.1).
+  // Nothing is stored or sent anywhere else.
+  (function () {
+    var q = window.location.search;
+    if (!q) { document.getElementById('msg').textContent = 'Nothing to do here. Start the login from ChannelHub.'; return; }
+    var port = 8765;
+    window.location.replace('http://127.0.0.1:' + port + '/instagram/callback' + q);
+  })();
+</script>
+<noscript>JavaScript is needed to hand the login back to ChannelHub.</noscript>
+<p><a href="index.html">ChannelHub home</a></p>
+</body>
+</html>
